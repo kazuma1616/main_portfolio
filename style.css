@@ -1,0 +1,365 @@
+/* ==========================================
+   1. 核心配色變數 (純淨極簡)
+   ========================================== */
+:root {
+    --card: rgba(15, 23, 42, 0.6);   /* 磨砂玻璃面板，隔絕油畫線條對文字的干擾 */
+    --border-color: rgba(255, 255, 255, 0.08);
+    --accent-color: #58a6ff;         /* 科技天藍 (用於 Showcase 序號與導航點) */
+    --text-primary: #ffffff;         /* 純白文字 */
+    --text-secondary: #cbd5e1;       /* 鈦灰文字 */
+    --visit-btn-bg: #ffffff;
+    --visit-btn-text: #0f172a;
+    --shadow-main: 0 30px 60px -15px rgba(0, 0, 0, 0.7);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+    
+    /* 載入放在 image 資料夾底下的梵谷星空背景圖 */
+    background-image: url('image/background_main.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* 背景固定，創造深邃層次感 */
+    
+    color: var(--text-primary);
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ==========================================
+   2. 頁首與大標題優化 (多層文字陰影保護)
+   ========================================== */
+header {
+    padding: 3.5rem 4rem 1rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    /* 頂部暗色環境光遮罩：壓低油畫過亮漩渦，大幅提升文字識別度 */
+    background: linear-gradient(to bottom, rgba(11, 17, 34, 0.5) 0%, rgba(11, 17, 34, 0) 100%);
+    position: relative;
+    z-index: 5;
+}
+
+header h1.portfolio-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: 6px;
+    color: #ffffff; /* 保持純白色 */
+    
+    /* 多層複合黑陰影，硬生生把純白字體從繁複的油畫筆觸中抽離出來 */
+    text-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.8), 
+        0 2px 4px rgba(0, 0, 0, 0.9),
+        0 0 20px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================
+   3. 中央方框展示舞台
+   ========================================== */
+.stage-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5rem 4rem 5rem;
+    position: relative;
+}
+
+.slider-window {
+    width: 100%;
+    max-width: 1280px;
+    height: 68vh;
+    background: var(--card);
+    border: 1px solid var(--border-color);
+    border-radius: 32px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(12px); /* 磨砂玻璃，分離中央內容與背景油畫 */
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-main);
+}
+
+/* 左右最邊緣切換按鈕 */
+.side-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+}
+
+.side-arrow:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--accent-color);
+    transform: translateY(-50%) scale(1.08);
+}
+
+#prev-btn { left: 2rem; }
+#next-btn { right: 2rem; }
+
+.slider-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slide {
+    min-width: 100%;
+    height: 100%;
+    display: flex;
+    box-sizing: border-box;
+}
+
+/* 左側資訊區 */
+.slide-info {
+    width: 44%;
+    padding: 4.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    z-index: 2;
+}
+
+.project-meta {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--accent-color);
+    margin-bottom: 0.8rem;
+}
+
+.project-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    margin: 0 0 1.5rem 0;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.project-desc {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin: 0 0 2.5rem 0;
+}
+
+/* 「訪問網站」按鈕 */
+.visit-btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    background: var(--visit-btn-bg);
+    color: var(--visit-btn-text);
+    text-decoration: none;
+    padding: 1rem 2.2rem;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.visit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    opacity: 0.9;
+}
+
+/* 面試亮點：精緻的 Coming Soon 按鈕禁用樣式 */
+.visit-btn.disabled {
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: not-allowed;
+    pointer-events: none; /* 禁用點擊 */
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* 右側：16:9 圖片展示區 */
+.slide-visual {
+    width: 56%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    box-sizing: border-box;
+}
+
+.slide-visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--card) 0%, transparent 15%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.img-visit-link {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.img-visit-link:hover {
+    transform: translateY(-4px);
+}
+
+.img-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9; /* 雷打不動的 16:9 比例 */
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.4s ease;
+    position: relative;
+}
+
+.img-visit-link:hover .img-frame {
+    box-shadow: 0 25px 55px rgba(0, 0, 0, 0.6);
+}
+
+.project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slide.active .project-img {
+    transform: scale(1.04);
+}
+
+/* 面試亮點：Coming Soon 圖片遮罩層 */
+.coming-soon-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 6px;
+    color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: 2;
+}
+
+/* 水平居中導航 Dots */
+.slider-nav {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;          
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    z-index: 3;
+}
+
+.dots-container {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffffff;
+    opacity: 0.25;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    opacity: 1;
+    width: 26px;
+    border-radius: 4px;
+    background: var(--accent-color);
+}
+
+/* ==========================================
+   4. 手機與行動佈局完美相容 (文字置左 ＆ 按鈕現身)
+   ========================================== */
+@media (max-width: 1024px) {
+    body { overflow-y: auto; height: auto; min-height: 100vh; background-attachment: scroll; }
+    header { padding: 2rem 1.5rem; justify-content: center; background: transparent; }
+    header h1.portfolio-title { font-size: 1.5rem; letter-spacing: 4px; text-align: center; }
+    
+    .stage-container { padding: 0 1rem 3rem 1rem; }
+    .slider-window { height: auto; min-height: 70vh; border-radius: 24px; }
+    
+    .slide { flex-direction: column-reverse; } /* 上圖下文 */
+    
+    .slide-info { 
+        width: 100%; 
+        height: auto; 
+        padding: 2.5rem 1.5rem; 
+        text-align: left; /* 文字強制置左 */
+    }
+    
+    .slide-visual { width: 100%; height: auto; padding: 1.5rem 1.5rem 0 1.5rem; }
+    .slide-visual::before { display: none; } 
+    
+    .project-title { font-size: 2rem; margin-bottom: 1rem; }
+    .project-desc { font-size: 0.98rem; margin-bottom: 2rem; }
+    
+    .visit-btn { 
+        align-self: flex-start; 
+        width: 100%; 
+        box-sizing: border-box;
+        justify-content: center; 
+        margin-top: 1rem;
+    } 
+    
+    .side-arrow {
+        width: 40px;
+        height: 40px;
+        top: 35%; 
+        display: flex !important; 
+        background: rgba(11, 17, 34, 0.6); 
+        border-color: rgba(255, 255, 255, 0.2);
+    }
+    #prev-btn { left: 0.5rem; }
+    #next-btn { right: 0.5rem; }
+    
+    .slider-nav { bottom: 1rem; }
+}
+
+@media (max-width: 480px) {
+    header { padding: 1.5rem 1rem; }
+    header h1.portfolio-title { font-size: 1.3rem; letter-spacing: 3px; }
+    .slide-info { padding: 2rem 1.2rem; }
+    .slide-visual { padding: 1.2rem 1.2rem 0 1.2rem; }
+    .project-title { font-size: 1.6rem; }
+    .side-arrow { top: 30%; }
+}
